@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maula Shultan Mubayyin — Portfolio</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Konfigurasi Warna Kustom Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            pinkPastel: {
+              50: '#FFF5F7',
+              100: '#FFE4EC',
+              200: '#FFC8D8',
+              400: '#F48FB1',
+              600: '#D85A82',
+            },
+            softYellow: {
+              50: '#FFFDF0',
+              100: '#FEF9D9',
+              200: '#FDF0A6',
+              400: '#F6D55C',
+              600: '#B58900',
+            },
+            charcoal: '#2D2A32',
+            muted: '#6E6A75'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Efek dekoratif lembut */
+    .blob-pink {
+      background: radial-gradient(circle, rgba(255,200,216,0.45) 0%, rgba(255,253,249,0) 70%);
+    }
+    .blob-yellow {
+      background: radial-gradient(circle, rgba(253,240,166,0.5) 0%, rgba(255,253,249,0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-pinkPastel-200 selection:text-charcoal">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-pinkPastel-100">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="font-bold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-pinkPastel-400 to-softYellow-400"></span>
+        <span>Shultan<span class="text-pinkPastel-600">.</span></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-pinkPastel-600 transition-colors">Tentang</a>
+        <a href="#skills" class="hover:text-pinkPastel-600 transition-colors">Keahlian</a>
+        <a href="#experience" class="hover:text-pinkPastel-600 transition-colors">Pengalaman</a>
+        <a href="#education" class="hover:text-pinkPastel-600 transition-colors">Pendidikan</a>
+      </nav>
+
+      <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold bg-pinkPastel-100 text-pinkPastel-600 hover:bg-pinkPastel-200 transition-all">
+        Hubungi Saya
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-pinkPastel-50 focus:outline-none" aria-label="Buka Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-pinkPastel-100 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#about" class="block text-muted hover:text-pinkPastel-600">Tentang</a>
+      <a href="#skills" class="block text-muted hover:text-pinkPastel-600">Keahlian</a>
+      <a href="#experience" class="block text-muted hover:text-pinkPastel-600">Pengalaman</a>
+      <a href="#education" class="block text-muted hover:text-pinkPastel-600">Pendidikan</a>
+      <a href="#contact" class="inline-block mt-2 px-4 py-2 rounded-full text-xs font-semibold bg-pinkPastel-100 text-pinkPastel-600">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <!-- Background Ambient Blobs -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 blob-pink rounded-full pointer-events-none"></div>
+    <div class="absolute top-20 -right-24 w-96 h-96 blob-yellow rounded-full pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-6 relative z-10">
+      <div class="max-w-3xl">
+        <!-- Tagline Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softYellow-100 border border-softYellow-200 text-xs font-semibold text-charcoal mb-6">
+          <span class="w-2 h-2 rounded-full bg-pinkPastel-400"></span>
+          <span>A journey of Knowledge, Care &amp; Impact</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-charcoal leading-[1.15] mb-6">
+          Halo, saya <br/>
+          <span class="font-serif italic font-normal text-pinkPastel-600">Maula Shultan Mubayyin</span>
+        </h1>
+
+        <p class="text-base md:text-lg text-muted leading-relaxed mb-8 max-w-2xl">
+          Mahasiswa Teknik Informatika di Universitas Duta Bangsa Surakarta dengan IP 4,00. Berkomitmen menghadirkan ketelitian, komunikasi hangat, dan etos kerja disiplin dalam setiap peran yang saya jalani.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#experience" class="px-6 py-3 rounded-full bg-charcoal text-white text-sm font-medium hover:bg-pinkPastel-600 transition-colors shadow-sm">
+            Lihat Pengalaman
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-full bg-softYellow-100 border border-softYellow-200 text-charcoal text-sm font-medium hover:bg-softYellow-200 transition-colors">
+            Mari Terhubung
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & HIGHLIGHT STATS -->
+  <section id="about" class="py-16 md:py-24 bg-white border-y border-pinkPastel-100/70">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <!-- Left Info -->
+        <div class="md:col-span-7 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-pinkPastel-600">Tentang Saya</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-charcoal">
+            Cepat beradaptasi, teliti, dan berorientasi pada pelayanan terbaik.
+          </h2>
+          <p class="text-muted leading-relaxed text-sm md:text-base">
+            Lulusan jurusan MIPA SMA Negeri 1 Sukoharjo yang kini menempuh pendidikan tinggi di bidang Teknik Informatika. Saya memiliki pengalaman kerja lapangan yang beragam—mulai dari koordinasi acara, layanan pengantaran tepat waktu, hingga produksi presisi.
+          </p>
+          <p class="text-muted leading-relaxed text-sm md:text-base">
+            Terbiasa bekerja secara mandiri maupun kolaboratif di bawah tekanan, menjaga standar operasional, serta siap menyesuaikan diri dengan sistem kerja shift.
+          </p>
+        </div>
+
+        <!-- Right Cards -->
+        <div class="md:col-span-5 grid grid-cols-2 gap-4">
+          <div class="p-6 rounded-2xl bg-pinkPastel-50 border border-pinkPastel-100">
+            <p class="text-3xl font-bold text-pinkPastel-600 mb-1">4.00</p>
+            <p class="text-xs font-medium text-muted">Indeks Prestasi (IP) Teknik Informatika</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-softYellow-50 border border-softYellow-200">
+            <p class="text-3xl font-bold text-charcoal mb-1">3+</p>
+            <p class="text-xs font-medium text-muted">Bidang Pengalaman Kerja &amp; Operasional</p>
+          </div>
+          <div class="col-span-2 p-6 rounded-2xl bg-cream border border-pinkPastel-100 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-muted">Domisili</p>
+              <p class="text-sm font-semibold text-charcoal">Sukoharjo, Jawa Tengah</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-softYellow-100 text-xs font-medium text-charcoal">
+              Siap Bekerja Shift
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SKILLS -->
+  <section id="skills" class="py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-pinkPastel-600">Kompetensi Utama</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-charcoal mt-1">Nilai &amp; Keahlian Kerja</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <!-- Skill 1 -->
+        <div class="p-6 rounded-2xl bg-white border border-pinkPastel-100 hover:border-pinkPastel-300 transition-all shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-pinkPastel-100 text-pinkPastel-600 flex items-center justify-center font-bold mb-4">
+            01
+          </div>
+          <h3 class="font-bold text-lg text-charcoal mb-2">Disiplin &amp; Bertanggung Jawab</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Menjunjung tinggi kedisiplinan waktu, mematuhi standar operasional (SOP), dan memastikan kualitas hasil kerja tetap terjaga.
+          </p>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="p-6 rounded-2xl bg-white border border-softYellow-200 hover:border-softYellow-400 transition-all shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-softYellow-100 text-charcoal flex items-center justify-center font-bold mb-4">
+            02
+          </div>
+          <h3 class="font-bold text-lg text-charcoal mb-2">Kerja Tim &amp; Komunikasi Efektif</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Mampu berkoordinasi dengan baik bersama rekan kerja maupun melayani pelanggan dengan ramah dan komunikatif.
+          </p>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="p-6 rounded-2xl bg-white border border-softYellow-200 hover:border-softYellow-400 transition-all shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-softYellow-100 text-charcoal flex items-center justify-center font-bold mb-4">
+            03
+          </div>
+          <h3 class="font-bold text-lg text-charcoal mb-2">Adaptif &amp; Tahan Tekanan</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Cepat mempelajari alur kerja dan prosedur baru, serta tetap tenang dan efektif saat menghadapi situasi kerja yang padat.
+          </p>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="p-6 rounded-2xl bg-white border border-pinkPastel-100 hover:border-pinkPastel-300 transition-all shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-pinkPastel-100 text-pinkPastel-600 flex items-center justify-center font-bold mb-4">
+            04
+          </div>
+          <h3 class="font-bold text-lg text-charcoal mb-2">Manajemen Waktu &amp; Basic English</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Terampil mengatur prioritas tugas, fleksibel bekerja dalam sistem shift, serta menguasai Bahasa Inggris dasar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience" class="py-16 md:py-24 bg-gradient-to-b from-pinkPastel-50/60 to-softYellow-50/60 border-t border-pinkPastel-100">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-12">
+        
+        <!-- Experience Column -->
+        <div class="md:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-pinkPastel-600">Rekam Jejak</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-charcoal mt-1 mb-8">Pengalaman Kerja</h2>
+
+          <div class="space-y-6">
+            <!-- Exp 1 -->
+            <div class="p-6 rounded-2xl bg-white border border-pinkPastel-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-charcoal">Crew Wedding Organizer</h3>
+                <span class="px-3 py-1 rounded-full bg-pinkPastel-50 text-pinkPastel-600 text-xs font-medium">Event &amp; Tim</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Membantu kelancaran operasional acara melalui koordinasi tim yang solid agar seluruh rangkaian kegiatan berjalan sesuai jadwal di lingkungan kerja yang dinamis.
+              </p>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="p-6 rounded-2xl bg-white border border-softYellow-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-charcoal">Mitra Pengemudi ShopeeFood</h3>
+                <span class="px-3 py-1 rounded-full bg-softYellow-100 text-charcoal text-xs font-medium">Layanan &amp; Logistik</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Menjalankan proses pengambilan dan pengantaran pesanan secara tepat waktu dengan mengutamakan kepuasan pelanggan serta kepatuhan pada standar operasional.
+              </p>
+            </div>
+
+            <!-- Exp 3 -->
+            <div class="p-6 rounded-2xl bg-white border border-pinkPastel-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-lg text-charcoal">Operator Cutting Stiker</h3>
+                <span class="px-3 py-1 rounded-full bg-pinkPastel-50 text-pinkPastel-600 text-xs font-medium">Produksi &amp; Presisi</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Melakukan pemotongan stiker secara teliti sesuai spesifikasi dan target produksi, sembari menjaga konsistensi kualitas bersama tim.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Column -->
+        <div id="education" class="md:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-pinkPastel-600">Latar Belakang</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-charcoal mt-1 mb-8">Pendidikan</h2>
+
+          <div class="relative pl-6 border-l-2 border-pinkPastel-200 space-y-8">
+            <!-- Edu 1 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-pinkPastel-400 ring-4 ring-cream"></span>
+              <span class="text-xs font-semibold text-pinkPastel-600">2025 – Sekarang</span>
+              <h3 class="font-bold text-base text-charcoal mt-0.5">Universitas Duta Bangsa Surakarta</h3>
+              <p class="text-sm text-muted">S1 Teknik Informatika (IP 4,00)</p>
+            </div>
+
+            <!-- Edu 2 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-softYellow-400 ring-4 ring-cream"></span>
+              <span class="text-xs font-semibold text-muted">2022 – 2025</span>
+              <h3 class="font-bold text-base text-charcoal mt-0.5">SMA Negeri 1 Sukoharjo</h3>
+              <p class="text-sm text-muted">Jurusan MIPA</p>
+            </div>
+
+            <!-- Edu 3 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-pinkPastel-200 ring-4 ring-cream"></span>
+              <span class="text-xs font-semibold text-muted">2019 – 2022</span>
+              <h3 class="font-bold text-base text-charcoal mt-0.5">SMP Negeri 2 Sukoharjo</h3>
+            </div>
+
+            <!-- Edu 4 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-softYellow-200 ring-4 ring-cream"></span>
+              <span class="text-xs font-semibold text-muted">2013 – 2019</span>
+              <h3 class="font-bold text-base text-charcoal mt-0.5">SD Negeri Gayam 1</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER -->
+  <footer id="contact" class="py-16 bg-white border-t border-pinkPastel-100">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-pinkPastel-100/80 via-cream to-softYellow-100/80 border border-pinkPastel-200/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-lg">
+          <h2 class="text-2xl md:text-3xl font-bold text-charcoal mb-2">Tertarik bekerja sama?</h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Saya terbuka untuk peluang kerja part-time, operasional, maupun kolaborasi proyek. Silakan hubungi saya melalui kontak di bawah ini.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <a href="mailto:maulashultanmubayyin@gmail.com" class="px-5 py-3 rounded-xl bg-charcoal text-white text-sm font-medium text-center hover:bg-pinkPastel-600 transition-colors">
+            Kirim Email
+          </a>
+          <a href="https://wa.me/6282223745423" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white border border-pinkPastel-200 text-charcoal text-sm font-medium text-center hover:bg-softYellow-100 transition-colors">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-pinkPastel-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <p>© 2026 Maula Shultan Mubayyin. Sukoharjo, Jawa Tengah.</p>
+        <div class="flex items-center gap-6">
+          <a href="mailto:maulashultanmubayyin@gmail.com" class="hover:text-pinkPastel-600 transition-colors">maulashultanmubayyin@gmail.com</a>
+          <a href="https://instagram.com/shultanmm" target="_blank" rel="noopener noreferrer" class="hover:text-pinkPastel-600 transition-colors">@shultanmm</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Toggle Menu Mobile -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tutup menu saat tautan diklik
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
